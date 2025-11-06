@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attribute Selector Example</title>
+    <style>
+        /* Selects all links with the target attribute */
+        a[target] {
+            color: green;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Selects links that open in a new tab */
+        a[target="_blank"] {
+            color: red;
+        }
+
+        /* Selects input fields of type text */
+        input[type="text"] {
+            border: 2px solid blue;
+            padding: 5px;
+        }
+
+        /* Selects input fields of type password */
+        input[type="password"] {
+            border: 2px solid orange;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>CSS Attribute Selector Example</h1>
+
+    <h3 style="color:hsla(300, 50%, 55%,0.7)">Links</h3>
+    <a href="https://www.google.com" target="_blank">Google (opens in new tab)</a><br>
+    <a href="https://www.wikipedia.org" target="_self">Wikipedia (same tab)</a>
+
+    <h3>Form Inputs</h3>
+    <form>
+        <label>Username: <input type="text" name="user"></label><br><br>
+        <label>Password: <input type="password" name="pass"></label>
+    </form>
+</body>
+</html>

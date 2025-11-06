@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+<body>
+    <center>
+        <table border="3px" cellspacing="0" cellpadding="10">
+            <form>
+                <thead>
+                    <th colspan="2" style="text-align: center; color: brown;">User Form</th>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>User Name:</td>
+                        <td><input type="text" id="name" placeholder="Enter your name" required></td>
+                    </tr>
+                    <tr>
+                        <td>E-Mail:</td>
+                        <td><input type="email" placeholder="Enter your E-mail" id="mail" required></td>
+                    </tr>
+                    <tr>
+                        <td>Password:</td>
+                        <td><input type="password" id="password" placeholder="Enter your password" required></td>
+                    </tr>
+                    <tr>
+                        <td>AGE:</td>
+                        <td><input type="number" placeholder="Enter your Age" id="age"></td>
+                    </tr>
+                    <tr>
+                        <td>DOB:</td>
+                        <td><input type="date" placeholder="Enter Date Of Birth" id="dob"></td>
+                    </tr>
+                    <tr>
+                        <td>Gender:</td>
+                        <td><input type="radio" value="Female" name="Gender">Female <br>
+                        <input type="radio" value="Male" name="Gender">Male</td>
+                    </tr>
+                    <tr>
+                        <td>Select Games:</td>
+                        <td>
+                            <input type="checkbox">Cricket
+                            <br>
+                            <input type="checkbox">Basket Ball<br>
+                            <input type="checkbox">KHO-KHO<br>
+                            <input type="checkbox">Kabaddi
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Select any Course:</td>
+                        <td>
+                            <select>
+                                <option value=" ">--SELECT--</option>
+                                <option value="C++">C++</option>
+                                <option value="IMSD">IMSD</option>
+                                <option value="ASE">ASE</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Address:</td>
+                        <td>
+                            <textarea cols="30" rows="6"></textarea>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="text-align: center;"><input type="submit">
+                        <input type="reset"></td>
+                    </tr>
+                </tbody>
+            </form>
+        </table>
+    </center>
+</body>
+</html>

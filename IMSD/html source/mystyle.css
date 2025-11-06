@@ -1,0 +1,100 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* Header */
+header {
+  background: #2e8b57;
+  color: #fff;
+  text-align: center;
+  padding: 1rem 0;
+}
+.logo {
+  width: 120px;
+  display: block;
+  margin: 0 auto 0.5rem;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+nav a:hover {
+  color: #ffcc00;
+}
+
+.banner {
+  background: url('https://images.unsplash.com/photo-1600891964092-4316c288032e') no-repeat center center/cover;
+  height: 180px;          /* height of the banner */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  border-radius: 8px;
+}
+.banner h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+.banner p {
+  font-size: 1rem;
+}
+
+/* Three Columns */
+.columns {
+  display: flex;
+  justify-content: space-around;
+  padding: 2rem;
+  background: #f9f9f9;
+}
+.columns article {
+  flex: 1;
+  margin: 0 1rem;
+  text-align: center;
+}
+.columns img {
+  width: 100%;
+  max-width: 250px;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+.columns h2 {
+  color: #2e8b57;
+  margin-bottom: 0.5rem;
+}
+
+/* Footer */
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #222;
+  color: #ccc;
+  padding: 1rem 2rem;
+}
+.footer-left img {
+  width: 80px;
+}
+.footer-right {
+  font-size: 0.9rem;
+}
+   
