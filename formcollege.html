@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feedback Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: #fff;
+            width: 500px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 80px;
+        }
+
+        .rating {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .rating div {
+            text-align: center;
+            flex: 1;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Feedback Form</h2>
+
+        <label>Name (optional)</label>
+        <input type="text" />
+
+        <label>Department / Year</label>
+        <input type="text" />
+
+        <label>Event / Session Name</label>
+        <input type="text" />
+
+        <label>Date</label>
+        <input type="text" />
+
+        <label>Rate the Following (1 = Poor, 5 = Excellent)</label>
+        <div class="rating">
+            <div>
+                <p>Quality</p>
+                <select>
+                    <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                </select>
+            </div>
+            <div>
+                <p>Usefulness</p>
+                <select>
+                    <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                </select>
+            </div>
+            <div>
+                <p>Communication</p>
+                <select>
+                    <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                </select>
+            </div>
+        </div>
+
+        <label>What did you like the most?</label>
+        <textarea></textarea>
+
+        <label>Suggestions for improvement</label>
+        <textarea></textarea>
+
+        <label>Would you attend similar events again?</label>
+        <select>
+            <option>Yes</option>
+            <option>No</option>
+            <option>Maybe</option>
+        </select>
+
+        <button class="submit-btn">Submit</button>
+    </div>
+</body>
+</html>

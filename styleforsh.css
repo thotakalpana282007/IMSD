@@ -1,0 +1,59 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+header{
+    background-color: blueviolet;
+    font-size: 30px;
+    font-weight: bolder;
+    text-align: center;
+}
+.Item-img{
+    width:160px;
+    height:120px;
+}
+#div2{
+    background-color: lightgrey;
+    text-align: center;
+}
+#shopping-time-img{
+    padding-bottom: 20px;
+    padding-top: 20px;
+    width:90vw;
+    height:60vh;
+}
+#sales-table-head{
+    background-color: blueviolet;
+}
+.sales-table{
+    border-collapse: collapse;
+    padding: 12px;
+    width: 90vw;
+    border:2px solid rgb(36, 36, 35);
+    margin:auto;
+   
+}
+/* #sales-table th,td{
+  border:2px solid rgb(34, 34, 33);
+  text-align: center;
+  padding:10px;
+} */
+footer{
+    background-color: black;
+    text-align: center;
+    font-size: 50px;
+    font-weight: bolder;
+    color: white;
+    padding:50px;
+}
+a{
+    color:black;
+    font-size: 30px;
+    text-decoration: none;
+}
+a:hover{
+    color: rgb(255, 0, 0);
+}
+#nav-title{
+    color:white;
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Ambulance Traffic Clearance</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(135deg, #dff9fb, #f9ca24);
+      text-align: center;
+    }
+
+    h1 { margin: 15px 0; font-size: 32px; color: #2c3e50; }
+
+    button {
+      padding: 14px 30px; font-size: 18px; border-radius: 30px; border: none;
+      cursor: pointer; background: linear-gradient(45deg, #0984e3, #74b9ff);
+      color: white; box-shadow: 0 6px 15px rgba(0,0,0,0.3); transition: 0.3s;
+    }
+
+    button:hover { transform: scale(1.05); }
+
+    #map { width: 90%; height: 450px; margin: 20px auto; border-radius: 20px;
+      border: 3px solid #2c3e50; box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
+
+    .signals-container {
+      display: flex; justify-content: center; gap: 60px; margin: 25px 0;
+    }
+
+    .signal {
+      width: 140px; height: 140px; border-radius: 50%; line-height: 140px;
+      font-size: 22px; font-weight: bold; color: white; box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+      transition: all 0.4s ease; position: relative;
+    }
+
+    .signal::before {
+      content: "🚦"; position: absolute; top: -35px; left: 50%; transform: translateX(-50%);
+      font-size: 50px;
+    }
+
+    .red { background: #e74c3c; }
+    .green { background: #2ecc71; box-shadow: 0 0 30px #2ecc71;
+      animation: pulse 1s infinite alternate; transform: scale(1.15); }
+
+    @keyframes pulse { from { box-shadow: 0 0 15px #2ecc71; } to { box-shadow: 0 0 35px #2ecc71; } }
+
+    #managerPanel { width: 80%; margin: 25px auto; background: white; padding: 20px;
+      border-radius: 18px; box-shadow: 0 8px 22px rgba(0,0,0,0.3); border-left: 8px solid #0984e3;
+      font-size: 18px; text-align: left; }
+
+    #currentAlert {
+      font-weight: bold; color: #2c3e50; line-height: 1.6;
+      padding: 15px; border-radius: 12px; margin-top: 10px;
+      background: #f1f9ff; border-left: 6px solid #3498db;
+    }
+
+    #currentAlert h2 {
+      font-size: 22px; margin: 0 0 8px 0; color: #2980b9;
+    }
+
+    #currentAlert p {
+      font-size: 18px; margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+<h1>🚑 Smart Ambulance Traffic Clearance System</h1>
+<button onclick="startAmbulance()">Start Ambulance</button>
+
+<div id="map"></div>
+
+<h1>🚦 Traffic Signals</h1>
+<div class="signals-container">
+  <div id="signal1" class="signal red">1</div>
+  <div id="signal2" class="signal red">2</div>
+</div>
+
+<h1>🚨 Traffic Control Manager Panel</h1>
+<div id="managerPanel">
+  <div id="currentAlert">
+    <h2>Waiting for ambulance</h2>
+    <p>Once the ambulance is near a traffic signal, alerts will appear here.</p>
+  </div>
+</div>
+
+<script>
+let map, ambulanceMarker, moveInterval;
+let path = [
+  { lat: 17.3520, lng: 78.4520 },
+  { lat: 17.3800, lng: 78.4820 },
+  { lat: 17.4100, lng: 78.5120 },
+  { lat: 17.4300, lng: 78.5320 }
+];
+let lastPos = null;
+
+// SIGNALS
+const SIGNALS = [
+  { lat: 17.3800, lng: 78.4820, id: "signal1", alerted: false, crossed: false, traveled: 0 },
+  { lat: 17.4100, lng: 78.5120, id: "signal2", alerted: false, crossed: false, traveled: 0 }
+];
+
+const ALERT_DISTANCE = 2000; // 2 km
+const CROSS_DISTANCE = 20;
+const CLEAR_AFTER = 200;
+
+// INTERPOLATION FUNCTION
+function interpolate(pos1, pos2, fraction) {
+  return {
+    lat: pos1.lat + (pos2.lat - pos1.lat) * fraction,
+    lng: pos1.lng + (pos2.lng - pos1.lng) * fraction
+  };
+}
+
+function initMap() {
+  map = new google.maps.Map(document.getElementById("map"), { zoom: 13, center: path[0] });
+  new google.maps.TrafficLayer().setMap(map);
+
+  // Draw blue path
+  const routeLine = new google.maps.Polyline({
+    path: path, geodesic: true, strokeColor: "#2980b9",
+    strokeOpacity: 0.8, strokeWeight: 5
+  });
+  routeLine.setMap(map);
+
+  ambulanceMarker = new google.maps.Marker({ position: path[0], map, label: "🚑" });
+
+  SIGNALS.forEach(s => new google.maps.Marker({ position: { lat: s.lat, lng: s.lng }, map, label: s.id.slice(-1) }));
+
+  new google.maps.Marker({ position: path[path.length - 1], map, label: "🏥" });
+}
+
+function startAmbulance() {
+  if (moveInterval) return;
+
+  let segmentIndex = 0;
+  let fraction = 0;
+  const stepSize = 0.012; // slightly faster than before
+
+  moveInterval = setInterval(() => {
+    if (segmentIndex >= path.length - 1) {
+      document.getElementById("currentAlert").innerHTML =
+        `<h2>Ambulance Reached Hospital</h2>
+         <p>All traffic cleared. No more alerts.</p>`;
+      clearInterval(moveInterval);
+      return;
+    }
+
+    const pos = interpolate(path[segmentIndex], path[segmentIndex + 1], fraction);
+    ambulanceMarker.setPosition(pos);
+
+    if (lastPos) checkSignals(pos, lastPos);
+
+    lastPos = pos;
+    fraction += stepSize;
+    if (fraction >= 1) { fraction = 0; segmentIndex++; }
+  }, 250);
+}
+
+function checkSignals(pos, prevPos) {
+  let nearestSignal = null;
+  let nearestDistance = Infinity;
+
+  SIGNALS.forEach(signal => {
+    if (signal.crossed) return;
+
+    const d = google.maps.geometry.spherical.computeDistanceBetween(
+      pos, new google.maps.LatLng(signal.lat, signal.lng)
+    );
+
+    if (d < nearestDistance) { nearestDistance = d; nearestSignal = signal; }
+
+    // Alert when ambulance is within 2 km
+    if (d <= ALERT_DISTANCE && !signal.alerted) {
+      signal.alerted = true;
+      document.getElementById(signal.id).className = "signal green";
+      document.getElementById("currentAlert").innerHTML =
+        `<h2>🚨 Ambulance Approaching Signal ${signal.id.slice(-1)}</h2>
+         <p>The ambulance is approximately 2 km away from this signal. Clear the traffic immediately to ensure smooth passage and safety for everyone.</p>`;
+    }
+
+    // Detect crossing
+    if (d <= CROSS_DISTANCE && !signal.crossed) signal.crossPoint = new google.maps.LatLng(pos);
+
+    // Measure 200m after cross
+    if (signal.crossPoint && !signal.crossed) {
+      const stepDist = google.maps.geometry.spherical.computeDistanceBetween(prevPos, pos);
+      signal.traveled += stepDist;
+      if (signal.traveled >= CLEAR_AFTER) {
+        signal.crossed = true;
+        document.getElementById(signal.id).className = "signal red";
+        document.getElementById("currentAlert").innerHTML =
+          `<h2>✅ Ambulance Crossed Signal ${signal.id.slice(-1)}</h2>
+           <p>The ambulance has safely crossed the signal. Normal traffic can resume.</p>`;
+      }
+    }
+  });
+}
+</script>
+
+<script async
+  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDt6znetHgWwD6NtwTFAuO6KWjgwRFh54M&callback=initMap">
+</script>
+</body>
+</html>

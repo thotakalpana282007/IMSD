@@ -1,0 +1,43 @@
+body{
+     width:100%;
+     height:100%;
+     margin:0;
+     padding:0;
+}
+#main{
+    width:100%;
+    height:100vh;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+}
+.shapes{
+    height: 150px;
+    width: 150px;
+    border:1px solid black;
+    margin-bottom: 10px;
+    margin-left: 10px;  
+    align-items:center;
+    display:flex;
+    justify-content: center;
+}
+#square:hover{
+    background-color:rgb(9, 188, 232)
+}
+#diamond:hover{
+    background-color:rgb(231, 7, 149)
+}
+#circle:hover{
+    background-color:rgb(14, 189, 14)
+}
+#diamond{
+    rotate:45deg;
+    margin-top: 40px;
+}
+#circle{
+    border-radius: 50%;
+}
+#diamond h1{
+    rotate:-45deg;
+}
+
